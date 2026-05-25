@@ -1,0 +1,224 @@
+#include<stdio.h>
+struct Loan 
+{ 
+int loanId,loanAmount,daysDelayed,salaryPermonth,age,experience,interest,fineamount,
+sector,loanperiod; 
+char customerName[20];
+float interestRate; 
+};
+int checkEligibility(struct Loan *);
+void documentsRequired();
+void calculateInterest(struct Loan *);
+void fine(struct Loan *);
+int main() 
+{
+struct Loan detail; 
+struct documents loan;
+printf("Enter your name:");
+scanf("%s",detail.customerName); 
+printf("Enter loan amount that you need:"); 
+scanf("%d",&detail.loanAmount);
+printf("Enter interest rate:"); 
+scanf("%f",&detail.interestRate);
+printf("Enter your salary per month:");
+scanf("%d",&detail.salaryPermonth); 
+printf("Enter your age:"); 
+scanf("%d",&detail.age);
+printf("Enter your experience:");
+scanf("%d",&detail.experience);
+int eligible=checkEligibility(&detail);
+    if(eligible==1)
+    {
+        documentsRequired(&detail);
+        calculateInterest(&detail);
+        fine(&detail);
+    }
+    else
+    {
+        return 0;
+    }
+}
+int checkEligibility(struct Loan *ptr1)
+{
+printf("Enter your job sector(1.Government/2.Private):");
+    scanf("%d",&ptr1->sector);
+    switch(ptr1->sector)
+    {
+        case 1:
+        if((ptr1->age>=21 && ptr1->age<=80)&&(ptr1->experience>=5)&&(ptr1->salaryPermonth>=40000))
+        {
+            printf("\nYou are eligible for loan\n");
+            return 1;
+        }
+         else
+        {
+           printf("\nYou are not eligible for loan\n");  
+           return 0;
+        }
+        break;
+        case 2:
+        if((ptr1->age>=21 && ptr1->age<=80)&&(ptr1->experience>=5)&&(ptr1->salaryPermonth>=25000))
+        {
+            printf("\nYou are eligible for loan\n");
+            return 1;
+        }
+         else
+        {
+           printf("\nYou are not eligible for loan\n");  
+           return 0;
+        }
+        break;
+    }
+}
+void documentsRequired()
+{
+    printf("\nThe following documents are required for loan sanction\n");
+    printf("IDENTITY PROOF\n");
+    printf("\n1.Aadhar card\n");
+    printf("2.Voter's ID\n");
+    printf("3.Employee ID card\n");
+    printf("4.Pan card\n");
+    printf("5.Copy of Passport\n");
+    printf("6.Driving license\n");
+    printf("7.Bank status (Passbook of previous 6 months)\n");
+    printf("8.Current dated salary slip\n");
+    printf("9.Passport-size photograph\n");
+}
+void calculateInterest(struct Loan *ptr3)
+{
+    printf("\nEnter loan period in months:");
+    scanf("%d",&ptr3->loanperiod);
+    ptr3->interest=(ptr3->loanAmount)*((ptr3->interestRate)/ptr3->loanperiod);
+    printf("Interest per month:%d rupees\n",ptr3->interest);
+}
+void fine(struct Loan *ptr4)
+{
+   if(ptr4->daysDelayed<=15)
+   {
+       printf("fine:100 rupees\n");
+   }
+   else if(ptr4->daysDelayed>15&&ptr4->daysDelayed<=30)
+   {
+       printf("fine:200 rupees\n");
+   }
+   else if(ptr4->daysDelayed>30&&ptr4->daysDelayed<=60)
+   {
+       printf("fine:250 rupees\n");
+   }
+   else
+   {
+       printf("fine:500 rupees\n"); 
+}
+}
+#include<stdio.h>
+struct Loan 
+{ 
+int loanId,loanAmount,daysDelayed,salaryPermonth,age,experience,interest,fineamount,
+sector,loanperiod; 
+char customerName[20];
+float interestRate; 
+};
+int checkEligibility(struct Loan *);
+void documentsRequired();
+void calculateInterest(struct Loan *);
+void fine(struct Loan *);
+int main() 
+{
+struct Loan detail; 
+struct documents loan;
+printf("Enter your name:");
+scanf("%s",detail.customerName); 
+printf("Enter loan amount that you need:"); 
+scanf("%d",&detail.loanAmount);
+printf("Enter interest rate:"); 
+scanf("%f",&detail.interestRate);
+printf("Enter your salary per month:");
+scanf("%d",&detail.salaryPermonth); 
+printf("Enter your age:"); 
+scanf("%d",&detail.age);
+printf("Enter your experience:");
+scanf("%d",&detail.experience);
+int eligible=checkEligibility(&detail);
+    if(eligible==1)
+    {
+        documentsRequired(&detail);
+        calculateInterest(&detail);
+        fine(&detail);
+    }
+    else
+    {
+        return 0;
+    }
+}
+int checkEligibility(struct Loan *ptr1)
+{
+printf("Enter your job sector(1.Government/2.Private):");
+    scanf("%d",&ptr1->sector);
+    switch(ptr1->sector)
+    {
+        case 1:
+        if((ptr1->age>=21 && ptr1->age<=80)&&(ptr1->experience>=5)&&(ptr1->salaryPermonth>=40000))
+        {
+            printf("\nYou are eligible for loan\n");
+            return 1;
+        }
+         else
+        {
+           printf("\nYou are not eligible for loan\n");  
+           return 0;
+        }
+        break;
+        case 2:
+        if((ptr1->age>=21 && ptr1->age<=80)&&(ptr1->experience>=5)&&(ptr1->salaryPermonth>=25000))
+        {
+            printf("\nYou are eligible for loan\n");
+            return 1;
+        }
+         else
+        {
+           printf("\nYou are not eligible for loan\n");  
+           return 0;
+        }
+        break;
+    }
+}
+void documentsRequired()
+{
+    printf("\nThe following documents are required for loan sanction\n");
+    printf("IDENTITY PROOF\n");
+    printf("\n1.Aadhar card\n");
+    printf("2.Voter's ID\n");
+    printf("3.Employee ID card\n");
+    printf("4.Pan card\n");
+    printf("5.Copy of Passport\n");
+    printf("6.Driving license\n");
+    printf("7.Bank status (Passbook of previous 6 months)\n");
+    printf("8.Current dated salary slip\n");
+    printf("9.Passport-size photograph\n");
+}
+void calculateInterest(struct Loan *ptr3)
+{
+    printf("\nEnter loan period in months:");
+    scanf("%d",&ptr3->loanperiod);
+    ptr3->interest=(ptr3->loanAmount)*((ptr3->interestRate)/ptr3->loanperiod);
+    printf("Interest per month:%d rupees\n",ptr3->interest);
+}
+void fine(struct Loan *ptr4)
+{
+   if(ptr4->daysDelayed<=15)
+   {
+       printf("fine:100 rupees\n");
+   }
+   else if(ptr4->daysDelayed>15&&ptr4->daysDelayed<=30)
+   {
+       printf("fine:200 rupees\n");
+   }
+   else if(ptr4->daysDelayed>30&&ptr4->daysDelayed<=60)
+   {
+       printf("fine:250 rupees\n");
+   }
+   else
+   {
+       printf("fine:500 rupees\n"); 
+}
+}
